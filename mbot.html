@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mbot - Message Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f9ff;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .bot-message {
+      background: #d6eaff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .input-block {
+      margin-top: 20px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 8px;
+      box-sizing: border-box;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📬 mbot</h1>
+
+  <div class="bot-message">Hello, I am mbot aka message bot.</div>
+  <div class="bot-message">My main work is to deliver messages online in an aesthetic way that feels like receiving a post.</div>
+
+  <div class="input-block" id="name-block">
+    <label>Can you please enter your name?</label><br>
+    <input type="text" id="nameInput" placeholder="Your name">
+    <button onclick="submitName()">Submit</button>
+  </div>
+
+  <div id="afterName" class="hidden">
+    <div class="bot-message" id="greetMessage"></div>
+
+    <div class="input-block">
+      <label>Would you like to receive it?</label><br>
+      <input type="text" id="yesInput" placeholder="Type yes to receive">
+      <button onclick="checkAnswer()">Submit</button>
+    </div>
+
+    <div id="tryAgainMessage" class="bot-message hidden">
+      Uh! Receivee ittt!! Say yes 😩<br>
+      You will get the option to type it again. Do it, huh 🔁
+    </div>
+  </div>
+
+  <script>
+    function submitName() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (name === "") return;
+      document.getElementById("name-block").classList.add("hidden");
+      document.getElementById("afterName").classList.remove("hidden");
+      document.getElementById("greetMessage").innerText = `Great!! ${name}, I have something for you.`;
+    }
+
+    function checkAnswer() {
+      const answer = document.getElementById("yesInput").value.trim().toLowerCase();
+      const tryAgain = document.getElementById("tryAgainMessage");
+      if (answer === "yes") {
+        tryAgain.classList.add("hidden");
+
+        // ✅ Your PDF link goes here (Dropbox, Google Drive, etc.)
+        window.open("https://www.dropbox.com/scl/fi/qc99ltegphq8yzdll2g1h/surprise_surprise.pdf?rlkey=fojkoh4gz2aj0cmfuhbllueot&st=s9sla8ev&dl=1", "_blank");
+      } else {
+        tryAgain.classList.remove("hidden");
+      }
+    }
+  </script>
+
+</body>
+</html>
